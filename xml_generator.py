@@ -160,12 +160,14 @@ for idx, label in enumerate(header_labels):
         date_entry = DateEntry(frame_header, date_pattern='dd-MM-yyyy', textvariable=var)
         date_entry.grid(row=r, column=c+1, padx=6, pady=6, sticky="ew")
     else:
-        var = tk.StringVar()
+        default_val = "0015446271618000" if label == "NPWP Pembeli" else ""
+        var = tk.StringVar(value=default_val)
         header_vars[label] = var
         r = idx // 4
         c = (idx % 4) * 2
         ttk.Label(frame_header, text=label).grid(row=r, column=c, padx=6, pady=6, sticky="w")
-        ttk.Entry(frame_header, textvariable=var).grid(row=r, column=c+1, padx=6, pady=6, sticky="ew")
+        entry_state = "readonly" if label == "NPWP Pembeli" else "normal"
+        ttk.Entry(frame_header, textvariable=var, state=entry_state).grid(row=r, column=c+1, padx=6, pady=6, sticky="ew")
 
 for col in range(8):
     frame_header.columnconfigure(col, weight=1)
