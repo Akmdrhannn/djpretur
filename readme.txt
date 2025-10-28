@@ -1,3 +1,3 @@
-V1.1
+V 1.2
 
-* Import XML Untuk edit
+* Untuk edit DJP Retur dan Faktur PK
